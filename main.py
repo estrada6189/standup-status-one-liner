@@ -20,6 +20,7 @@ def main() -> None:
     assert LINE.count(".") == 1 and LINE.endswith("."), (
         "line must be exactly one sentence ending with a period"
     )
+    assert LINE == LINE.strip(), "line must have no leading/trailing whitespace"
 
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
